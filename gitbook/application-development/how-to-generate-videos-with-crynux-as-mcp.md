@@ -109,6 +109,8 @@ If you want to try a model outside the list, give your AI assistant its Hugging 
 
 ### Video Generation Modes
 
+Ask the assistant to check the video model’s `generation_modes` in `list_models`. An empty list means the modes are unspecified. When modes are listed, choose one of them.
+
 The available [video generation modes](execute-tasks/video-generation.md) depend on the model. Tell your AI assistant what you want to make and give it the inputs you have. It can help pick a model and mode.
 
 | Mode | Example |

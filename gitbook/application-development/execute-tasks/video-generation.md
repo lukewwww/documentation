@@ -272,7 +272,11 @@ All media inputs must be self-contained data URLs (`data:image/...;base64,...`, 
 
 ### How Input Mode Is Chosen
 
-Clients do not pass a mode field. Relay and the runner derive `input_mode` from conditioning fields in this order:
+Check `generation_modes` on a `GET /models/video` row before choosing inputs. An empty array means the modes have not been declared. When the list is populated, estimates and submissions outside it fail with HTTP 400 before any Credits are reserved. Never copy this field into TaskArgs.
+
+AS checks the task type against the model's known execution types on Relay. For models without a Relay record, AS uses configured type information when available. You can still try an unlisted model if it passes the existing repository and task checks.
+
+Clients do not pass a mode field. AS, Relay and the runner derive `input_mode` from conditioning fields in this order:
 
 | Priority | Conditioning present | Derived `input_mode` |
 | --- | --- | --- |
